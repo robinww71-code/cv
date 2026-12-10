@@ -247,19 +247,39 @@ html[lang="en"] .latin { display: none; }
 .metric:last-child { border-right: 0; }
 
 .metric b {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--accent);
-  font-size: 26px;
+  font-size: 32px;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1;
 }
 
-.metric span {
+.metric em {
+  font-style: normal;
+  color: color-mix(in srgb, var(--accent) 70%, var(--ink));
+  font-size: 22px;
+}
+
+.metric i {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.metric > span {
   display: block;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.45;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 .section-label {
