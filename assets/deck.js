@@ -12,7 +12,7 @@
 
   function show(i) {
     index = Math.max(0, Math.min(slides.length - 1, i));
-    slides.forEach(function (el, n) { el.hidden = n !== index; });
+    slides.forEach(function (el, n) { el.classList.toggle("is-off", n !== index); });
     document.querySelectorAll("[data-deck-dot]").forEach(function (dot, n) {
       dot.setAttribute("aria-current", n === index ? "true" : "false");
     });
