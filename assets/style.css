@@ -100,6 +100,32 @@ a { color: inherit; }
   box-shadow: var(--shadow);
 }
 
+.versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+
+.versions button {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.versions button[aria-pressed="true"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .icon-btn {
   width: 34px;
   height: 34px;
@@ -799,7 +825,7 @@ body.deck-body .lang button[aria-pressed="true"] {
 
 @media print {
   body { background: #fff; color: #1a2b33; }
-  .toolbar, .modal, .back, footer, .deck-nav { display: none !important; }
+  .toolbar, .modal, .back, footer, .deck-nav, .versions { display: none !important; }
   .sheet { width: auto; }
   .num, .job-role, .eyebrow, .role, .deck-kicker, .deck-metrics b { color: #0e7c86; }
   a { color: inherit; text-decoration: none; }

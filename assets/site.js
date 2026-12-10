@@ -1,5 +1,6 @@
 (function () {
   var LANGS = ["zh-CN", "zh-TW", "en"];
+  var VERSIONS = ["pm", "pd", "tm"];
   var root = document.documentElement;
   var page = document.body.getAttribute("data-page") || "home";
   var current = "zh-CN";
@@ -63,6 +64,11 @@
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
+      var value = t(node.getAttribute("data-i18n-aria"));
+      if (value) node.setAttribute("aria-label", value);
+    });
+    applyVersion();
     var themeBtn = document.querySelector("[data-theme-toggle]");
     if (themeBtn) {
       themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? t("theme.toLight") : t("theme.toDark"));
@@ -73,6 +79,40 @@
     if (copyBtn) copyBtn.textContent = t("share.copy");
     root.removeAttribute("data-i18n-pending");
   }
+
+  function readVersion() {
+    var v = new URLSearchParams(location.search).get("v");
+    return VERSIONS.indexOf(v) >= 0 ? v : "";
+  }
+
+  function applyVersion() {
+    var v = readVersion();
+    document.querySelectorAll("[data-version]").forEach(function (btn) {
+      var selected = v ? btn.getAttribute("data-version") === v : btn.getAttribute("data-version") === "all";
+      btn.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+    if (page !== "resume" || !v) return;
+    var role = document.querySelector("[data-i18n='resume.role']");
+    var target = document.querySelector("[data-i18n='resume.target']");
+    var summary = document.querySelector("[data-i18n='resume.summary']");
+    if (role) role.textContent = t("v." + v + ".role");
+    if (target) target.textContent = t("v." + v + ".target");
+    if (summary) summary.textContent = t("v." + v + ".summary");
+    var title = t("v." + v + ".title");
+    if (title) document.title = title;
+  }
+
+  document.querySelectorAll("[data-version]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var v = btn.getAttribute("data-version");
+      var params = new URLSearchParams(location.search);
+      if (!v || v === "all") params.delete("v");
+      else params.set("v", v);
+      var query = params.toString();
+      history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      apply(current);
+    });
+  });
 
   document.querySelectorAll("[data-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
