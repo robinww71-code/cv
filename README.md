@@ -6,4 +6,4 @@
 - `deck.html`：7 页简历简报
 - `resume.html`：完整简历
 - `downloads/wanwei-cv.pdf`：A4 一页简历 PDF
-- `downloads/wanwei-briefing.pdf`：16:9 简报 PDF
+- `downloads/wanwei-briefing.pptx`：16:9 简报 PPTX
